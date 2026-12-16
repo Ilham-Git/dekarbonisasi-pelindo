@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dekarbonisasi Pelindo untuk BoD</title>
+<meta name="claude:search" content="Dashboard keputusan dekarbonisasi Scope 1 dan 2 Pelindo menuju Target 2030, disusun dari kajian strategis ALP Kelompok 38. Berisi jalur emisi, simulator posisi 2030, kalkulator kelayakan elektrifikasi RTG dan QCC, REC, PLTS on-grid dan off-grid, peran EPI, roadmap stage gate, risiko, dan regulasi. Tampilan terang bernuansa biru maritim yang nyaman dibaca, dengan ilustrasi pelabuhan, kartu angka besar, dan grafik interaktif; disebut juga dashboard ESG, net-zero tracker, atau BoD briefing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FBFCFE;--alt:#F1F5FA;--card:#FFFFFF;--ink:#243247;--mut:#5E6B7E;--line:#DFE6EF;--blue:#1E4F8F;--deep:#1E4F8F;--ocean:#2F74C0;--cyan:#3C9DC4;--coral:#C9503F;--sun:#F2B93B;--ok:#2B7FA8;--sky1:#EAF3FC;--sky2:#D7E8F7}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+html[data-mode=dark]{color-scheme:dark;--bg:#0B1628;--alt:#0F1F38;--card:#132641;--ink:#E3ECF7;--mut:#A3B3C9;--line:#26395A;--blue:#94BDF2;--ocean:#5E9FE3;--cyan:#62C3E6;--coral:#F08F80;--sun:#F2C35B;--ok:#6CC6EC;--sky1:#0D1F3B;--sky2:#163463}
+body,.panel,.kpi,.cmp>div,.gates div,.regs div,.g0 div,nav.links,.band.alt,footer,.hero{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes drift{to{transform:translateX(-160px)}}
+@keyframes lift{0%,15%{transform:translateY(0)}45%,60%{transform:translateY(-62px)}90%,100%{transform:translateY(0)}}
+@keyframes glow{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.32;transform:scale(1.12)}}
+.rise{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Plus Jakarta Sans','Segoe UI',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em}h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;color:var(--blue)}h3{font-size:18px;font-weight:700}
+p{margin:0}.mut{color:var(--mut)}.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(30px,4.5vw,64px) max(4vw,16px)}.band.alt{background:var(--alt)}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+:root{--cloud:#FFFFFF}html[data-mode=dark]{--cloud:rgba(220,235,255,.14)}
+@keyframes sail{from{transform:translateX(-300px)}to{transform:none}}
+@keyframes cloud{from{transform:translateX(-160px)}to{transform:translateX(700px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:1}}
+@keyframes tr1{0%,12%{transform:none}42%,62%{transform:translateX(150px)}92%,100%{transform:none}}
+@keyframes ho1{0%{transform:none}12%{transform:translateY(-58px)}42%{transform:translateY(-58px)}54%,62%{transform:translateY(34px)}74%{transform:translateY(-58px)}92%{transform:translateY(-58px)}100%{transform:none}}
+@keyframes rtg{0%,100%{transform:none}50%{transform:translateX(26px)}}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes shine{0%,40%{transform:translateX(0)}80%,100%{transform:translateX(150px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bolt{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes bird{from{transform:translateX(-80px)}to{transform:translateX(720px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ocean) 50%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
+.scene g,.scene rect,.scene circle,.scene path{transform-box:view-box}
+.sail{animation:sail 2.8s cubic-bezier(.15,.7,.25,1) both}.bob{animation:bob 4.5s ease-in-out 2.8s infinite}
+.cl{animation:cloud linear infinite}.sunr{transform-origin:570px 64px;animation:spin 40s linear infinite}.glow{transform-origin:570px 64px;animation:glow 4s ease-in-out infinite}
+.tw{animation:tw 2.6s ease-in-out infinite}.bird{animation:bird 28s linear infinite}
+.tr1{animation:tr1 9s ease-in-out 1s infinite}.ho1{animation:ho1 9s ease-in-out 1s infinite}.tr2{animation:tr1 9s ease-in-out -3.5s infinite}.ho2{animation:ho1 9s ease-in-out -3.5s infinite}
+.rtg{animation:rtg 7s ease-in-out infinite}.scene .reel{transform-box:fill-box;transform-origin:center;animation:spin 3.5s linear infinite}
+.flow{stroke-dasharray:8 6;animation:flow 1s linear infinite}.shine{animation:shine 5s ease-in-out infinite}.bolt{animation:bolt 1.2s ease-in-out infinite}
+.tag{animation:float 3.4s ease-in-out infinite}
+.w{display:inline-block;animation:up .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*70ms + .1s)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.gw i,.fleet.gw div{transform:scaleX(0);transform-origin:left center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.gw.in i,.fleet.gw.in div{transform:scaleX(1)}
+.pp>*{opacity:0}.pp.in>*{animation:pop .5s cubic-bezier(.2,.7,.2,1) both}
+.kpi,.panel,.cmp>div,.gates div,.regs div,.g0 div{transition:transform .25s ease,box-shadow .25s ease,background-color .35s,border-color .35s}
+.kpi:hover,.cmp>div:hover,.gates div:hover,.regs div:hover,.g0 div:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(30,79,143,.14)}
+.bars .t i{transition:width .55s cubic-bezier(.2,.7,.2,1)}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--ocean),var(--cyan),var(--sun));transform-origin:left;transform:scaleX(0);z-index:20}
+nav.links a[aria-current=true]{color:var(--blue);border-color:var(--ocean)}
+.verdict{animation:pulse 2.8s ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.pp>*{opacity:1!important;transform:none!important}.gw i{transform:none!important}}
+.mbtn{margin-left:auto;flex:none;align-self:center;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--blue);font:600 14px 'Plus Jakarta Sans',Arial,sans-serif;cursor:pointer}.mbtn:hover{border-color:var(--ocean)}.mbtn svg{width:18px;height:18px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;font-size:13px;padding:8px max(4vw,16px)}.top .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between}
+.top b{font-weight:700}
+nav.links{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.links .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-inline:max(4vw,16px)}
+nav.links a{flex:none;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;padding:12px 12px 10px;border-bottom:3px solid transparent;min-height:46px}
+nav.links a:hover{color:var(--blue);border-color:var(--cyan)}
+.hero{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 100%);color:var(--ink);padding:clamp(26px,4vw,52px) max(4vw,16px) 0}
+.hero .wrap{display:grid;gap:clamp(18px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:end}
+.hero .ey{font-size:15px;color:var(--ocean);font-weight:600;margin-bottom:12px}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:800;max-width:18ch;color:var(--blue)}
+.hero .sub{margin-top:14px;font-size:17px;max-width:60ch;color:var(--ink)}
+.hero .vis{margin-top:18px;padding:12px 14px;background:color-mix(in srgb,var(--card) 80%,transparent);border-left:4px solid var(--sun);border-radius:0 10px 10px 0;font-size:15px;max-width:60ch}
+.hero .vis b{display:block;font-size:17px;color:var(--blue)}
+.hero svg{display:block;width:100%;height:auto}
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:-1px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 6px 18px rgba(30,79,143,.06)}
+.kpi span{display:block;font-size:14px;color:var(--mut);font-weight:600}
+.kpi b{display:block;font-size:clamp(26px,2.8vw,36px);font-weight:800;color:var(--blue);line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.kpi b.bad{color:var(--coral)}.kpi small{font-size:14px;color:var(--mut)}
+</style>
+<div id="prog"></div><div class="top"><div class="wrap"><span><b>Prototipe dashboard keputusan</b> · Kajian Strategis ALP Kelompok 38, MBA SBM ITB · revisi 16 Desember 2026</span><span>Bukan publikasi resmi PT Pelabuhan Indonesia (Persero)</span></div></div>
+<nav class="links" aria-label="Bagian dashboard"><div class="wrap"><a href="#ringkasan">Ringkasan</a><a href="#jalur">Jalur 2030</a><a href="#s1">S1 Elektrifikasi</a><a href="#s2">S2 REC</a><a href="#s3">S3 PLTS dan EPI</a><a href="#biaya">Biaya per ton</a><a href="#roadmap">Roadmap</a><a href="#risiko">Risiko dan regulasi</a><a href="#gate0">Gate 0</a><button type="button" class="mbtn" id="mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path id="mIco" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="mTxt">Mode gelap</span></button></div></nav>
+
+<header class="hero" id="ringkasan"><div class="wrap">
+<div style="padding-bottom:clamp(20px,3vw,40px)">
+<p class="ey rise">Dekarbonisasi Scope 1 dan 2 · Pelindo menuju 2030</p>
+<h1><span class="w" style="--i:0">Target</span> <span class="w" style="--i:1">2030</span> <span class="w" style="--i:2">hanya</span> <span class="w" style="--i:3">tercapai</span> <span class="w" style="--i:4">bila</span> <span class="w" style="--i:5">rencana</span> <span class="w" style="--i:6">Pelindo</span> <span class="w" style="--i:7">berjalan</span> <span class="w" style="--i:8">minimal</span> <span class="w" style="--i:9">97,8%</span></h1>
+<p class="sub rise" style="animation-delay:.18s">Elektrifikasi 57 RTG dan QCC terpilih serta PLTS on-grid menambah 10.848 t penurunan per tahun di atas rencana. REC menambah 13.077 t pada metode market-based. Dari realisasi 2025, jarak ke target masih 55.208 t.</p>
+<div class="vis rise" style="animation-delay:.28s"><b>Menjadi pemimpin ekosistem maritim terintegrasi dan berkelas dunia</b>Visi Pelindo. Skala 2025: 19,79 juta TEUs dan 369.813 kunjungan kapal, dengan emisi 355.646 t CO2e.</div>
+</div>
+<svg class="scene" viewBox="0 0 640 380" role="img" aria-label="Ilustrasi terminal peti kemas bergerak: kapal merapat, dua crane QCC listrik memindahkan peti kemas, RTG listrik bergerak di lapangan penumpukan, dan listrik dari PLTS atap mengalir ke alat">
+<defs><linearGradient id="sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2B92E0"/><stop offset="1" stop-color="#0E3F8C"/></linearGradient><linearGradient id="hull" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E24B3F"/><stop offset="1" stop-color="#A9271D"/></linearGradient><linearGradient id="pv" x1="0" x2="1"><stop offset="0" stop-color="#173F7C"/><stop offset="1" stop-color="#3271C8"/></linearGradient><clipPath id="pvc"><path d="M526 196 L576 176 L628 196Z"/></clipPath></defs>
+<g class="sunr"><g stroke="var(--sun)" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M570 20v-12M570 108v12M526 64h-12M614 64h12M539 33l-8-8M601 95l8 8M539 95l-8 8M601 33l8-8"/></g></g>
+<circle cx="570" cy="64" r="44" fill="var(--sun)" class="glow"/><circle cx="570" cy="64" r="30" fill="var(--sun)"/>
+<g class="cl" style="animation-duration:46s"><g fill="var(--cloud)"><ellipse cx="80" cy="60" rx="34" ry="12"/><ellipse cx="100" cy="52" rx="22" ry="14"/><ellipse cx="66" cy="54" rx="16" ry="10"/></g></g>
+<g class="cl" style="animation-duration:62s;animation-delay:-20s"><g fill="var(--cloud)" opacity=".8"><ellipse cx="300" cy="34" rx="40" ry="11"/><ellipse cx="322" cy="26" rx="22" ry="12"/></g></g>
+<g class="bird"><path d="M0 90 q6 -6 12 0 q6 -6 12 0" stroke="var(--blue)" stroke-width="2" fill="none"/><path d="M30 100 q5 -5 10 0 q5 -5 10 0" stroke="var(--blue)" stroke-width="1.6" fill="none"/></g>
+<rect x="0" y="262" width="640" height="118" fill="url(#sea)"/>
+<g class="wv" style="animation-duration:7s"><path d="M0 280 q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#8CD6FF" stroke-width="2" fill="none" opacity=".55"/></g>
+<g class="wv" style="animation-duration:12s;animation-direction:reverse"><path d="M0 312 q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#8CD6FF" stroke-width="2" fill="none" opacity=".35"/></g>
+<g class="wv" style="animation-duration:9s"><path d="M0 346 q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#8CD6FF" stroke-width="2" fill="none" opacity=".25"/></g>
+<g fill="#E6F6FF"><circle class="tw" cx="60" cy="330" r="2"/><circle class="tw" cx="170" cy="356" r="1.6" style="animation-delay:-1s"/><circle class="tw" cx="300" cy="300" r="2" style="animation-delay:-2s"/><circle class="tw" cx="430" cy="340" r="1.6" style="animation-delay:-.5s"/><circle class="tw" cx="560" cy="318" r="2" style="animation-delay:-1.6s"/></g>
+<rect x="238" y="250" width="402" height="16" fill="#CAD9EB"/><rect x="238" y="266" width="402" height="6" fill="#8AA6C8"/>
+<g class="sail"><g class="bob">
+<path d="M8 272 L232 272 L218 312 L30 312Z" fill="url(#hull)"/><rect x="28" y="262" width="194" height="10" fill="#F5F7FA"/>
+<g><rect x="40" y="236" width="28" height="13" fill="#2F74C0"/><rect x="72" y="236" width="28" height="13" fill="#3C9DC4"/><rect x="104" y="236" width="28" height="13" fill="#F2B93B"/><rect x="136" y="236" width="28" height="13" fill="#2F74C0"/><rect x="40" y="249" width="28" height="13" fill="#E24B3F"/><rect x="72" y="249" width="28" height="13" fill="#1E4F8F"/><rect x="104" y="249" width="28" height="13" fill="#3C9DC4"/><rect x="136" y="249" width="28" height="13" fill="#F5F7FA"/><rect x="168" y="249" width="28" height="13" fill="#2F74C0"/><rect x="72" y="223" width="28" height="13" fill="#F5F7FA"/><rect x="104" y="223" width="28" height="13" fill="#E24B3F"/></g>
+<rect x="196" y="214" width="24" height="35" fill="#F5F7FA"/><rect x="200" y="220" width="16" height="5" fill="#1E4F8F"/><rect x="204" y="206" width="8" height="8" fill="#1E4F8F"/>
+</g></g>
+<g stroke="#EEF3FA" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M262 250 V126 M298 250 V126 M256 130 H304 M120 124 H340 M290 126 L232 104 V124"/><path d="M342 250 V150 M376 250 V150 M336 154 H382 M196 148 H400 M370 150 L318 132 V148"/></g>
+<g class="tr1"><rect x="128" y="118" width="20" height="11" fill="#F2B93B"/><g class="ho1"><path d="M138 129 V204" stroke="#EEF3FA" stroke-width="1.6"/><rect x="126" y="204" width="24" height="12" fill="#3C9DC4"/></g></g>
+<g class="tr2"><rect x="206" y="142" width="18" height="10" fill="#F2B93B"/><g class="ho2"><path d="M215 152 V210" stroke="#EEF3FA" stroke-width="1.6"/><rect x="203" y="210" width="24" height="12" fill="#E24B3F"/></g></g>
+<path class="flow" d="M520 240 H500 V258 H280" stroke="var(--sun)" stroke-width="3" fill="none"/>
+<path class="flow" d="M500 240 V230 H448" stroke="var(--sun)" stroke-width="3" fill="none"/>
+<g><rect x="396" y="222" width="22" height="28" fill="#2F74C0"/><rect x="418" y="232" width="22" height="18" fill="#3C9DC4"/><rect x="440" y="222" width="22" height="28" fill="#F5F7FA"/><rect x="462" y="236" width="22" height="14" fill="#E24B3F"/><rect x="396" y="208" width="22" height="14" fill="#F2B93B"/><rect x="440" y="208" width="22" height="14" fill="#1E4F8F"/></g>
+<g class="rtg"><path d="M392 250 V196 H458 V250" stroke="#F2B93B" stroke-width="5" fill="none" stroke-linejoin="round"/><rect x="408" y="188" width="34" height="10" fill="#F2B93B"/><g class="reel" style="transform-origin:464px 242px"><circle cx="464" cy="242" r="7" fill="#1E4F8F" stroke="#F2B93B" stroke-width="2"/><path d="M458 242h12M464 236v12" stroke="#F2B93B" stroke-width="1.5"/></g></g>
+<g><rect x="526" y="202" width="102" height="48" fill="#E9EFF7"/><path d="M518 202 L576 174 L636 202Z" fill="#9FB4CF"/><path d="M526 196 L576 176 L628 196Z" fill="url(#pv)"/><g clip-path="url(#pvc)"><rect class="shine" x="500" y="160" width="18" height="50" fill="#fff" opacity=".45"/></g><path d="M546 190 L576 178 M560 194 L596 181 M582 196 L612 186" stroke="#9BD0FF" stroke-width="1" opacity=".8"/><rect x="540" y="220" width="20" height="30" fill="#1E4F8F" opacity=".8"/><rect x="594" y="220" width="20" height="30" fill="#1E4F8F" opacity=".8"/></g>
+<g><rect x="494" y="228" width="16" height="22" rx="2" fill="#1E4F8F"/><path class="bolt" d="M503 231 l-4 8 h4 l-3 8 l7 -10 h-4 l3 -6z" fill="var(--sun)"/></g>
+<g class="tag" style="animation-delay:-.6s"><rect x="112" y="84" width="92" height="24" rx="12" fill="var(--card)"/><text x="158" y="100" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--blue)" font-family="Plus Jakarta Sans,Arial">QCC listrik</text></g>
+<g class="tag" style="animation-delay:-1.4s"><rect x="386" y="152" width="84" height="24" rx="12" fill="var(--card)"/><text x="428" y="168" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--blue)" font-family="Plus Jakarta Sans,Arial">S1 e-RTG</text></g>
+<g class="tag" style="animation-delay:-2.2s"><rect x="534" y="136" width="86" height="24" rx="12" fill="var(--card)"/><text x="577" y="152" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--blue)" font-family="Plus Jakarta Sans,Arial">S3 PLTS atap</text></g>
+</svg>
+</div></header>
+
+<section class="band" style="padding-top:22px"><div class="wrap">
+<div class="kpis">
+<div class="kpi rise" style="animation-delay:0.10s"><span>Emisi Scope 1+2, 2025</span><b data-to="355646" data-d="0" data-s=" t" class="n">355.646 t</b><small>−6,5% dari 2023; target 2025 −17%</small></div>
+<div class="kpi rise" style="animation-delay:0.18s"><span>Jarak ke Target 2030 (300.438 t)</span><b data-to="55208" data-d="0" data-s=" t" class="n bad">55.208 t</b><small>dari realisasi 2025; dari jalur rencana 9.161 t</small></div>
+<div class="kpi rise" style="animation-delay:0.26s"><span>NPV portofolio 57 unit</span><b data-to="132.6" data-d="1" data-p="Rp" data-s=" M" class="n">Rp132,6 M</b><small>CAPEX Rp393,0 M; IRR 17,3%; rentang −Rp42,7 M s.d. Rp257,4 M</small></div>
+<div class="kpi rise" style="animation-delay:0.34s"><span>Efisiensi biaya energi QCC listrik</span><b data-to="54.9" data-d="1" data-s="%" class="n">54,9%</b><small>8 QCC terkonversi; hemat Rp16,91 M per tahun</small></div>
+<div class="kpi rise" style="animation-delay:0.42s"><span>Porsi PLTS dalam konsumsi listrik</span><b data-to="0.5" data-d="1" data-s="%" class="n bad">0,5%</b><small>1,14 GWh dari 230,3 GWh; Scope 2 = 51% emisi</small></div>
+</div>
+<p class="mut" style="font-size:14px;margin-top:12px">Sumber: Laporan Keberlanjutan 2025, Laporan Tahunan 2025, data internal Pelindo per November 2026, dan perhitungan kajian (Tabel 4.1, 6.2, 6.5, 6.14).</p>
+</div></section>
+
+<style>
+.two{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.lead{margin-top:10px;max-width:72ch;font-size:17px}
+.chartbox{position:relative;height:320px;margin-top:10px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:8px}.leg i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;margin-top:12px;flex-wrap:wrap}.ctl output{color:var(--blue);font-weight:800}
+input[type=range]{width:100%;height:40px;accent-color:var(--ocean);margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.seg button{font:600 15px inherit;font-family:inherit;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--ocean);background:var(--card);color:var(--ocean);cursor:pointer}.seg button[aria-pressed=true]{background:var(--ocean);color:#fff}
+.verdict{margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--alt);border:2px solid var(--c,var(--ok))}
+.verdict b{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;color:var(--c,var(--ok));line-height:1.1}
+.bars{display:grid;gap:10px;margin-top:10px}.bars .r{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:3px 12px;font-size:15px}
+.bars .t{grid-column:1/-1;height:14px;background:var(--alt);border-radius:99px;position:relative;overflow:hidden}.bars .t i{position:absolute;top:0;height:100%;border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:13px;color:var(--mut);font-weight:700;background:var(--alt)}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.neg{color:var(--coral);font-weight:700}.pos{color:var(--ok);font-weight:700}
+</style>
+<section class="band alt" id="jalur"><div class="wrap">
+<h2>Jalur rencana sudah meleset 40.605 t pada tahun pertamanya</h2>
+<p class="lead">Realisasi 2025 berada di atas jalur rencana dan skenario business as usual. Karena itu posisi 2030 dihitung pada beberapa tingkat realisasi rencana Pelindo (ρ), bukan hanya pada rencana penuh.</p>
+<div class="two">
+<div class="panel"><h3>Emisi Scope 1+2 (t CO2e), 2023 sampai 2030</h3><div class="chartbox" id="cBox"><canvas id="cPath" aria-label="Grafik garis realisasi, target, rencana Pelindo, BAU, dan posisi dengan rekomendasi"></canvas></div>
+<div class="leg"><span><i style="background:var(--blue)"></i>Realisasi</span><span><i style="background:var(--cyan)"></i>Rencana Pelindo</span><span><i style="background:var(--mut)"></i>BAU</span><span><i style="background:var(--ocean)"></i>Dengan rekomendasi (simulator)</span><span><i style="background:var(--coral)"></i>Target</span></div>
+<p class="mut" style="font-size:14px;margin-top:8px">Rencana dan BAU dari data internal Pelindo per November 2026 (empat pelabuhan utama); realisasi dari Laporan Keberlanjutan 2025.</p></div>
+<div class="panel ctl"><h3>Simulator posisi 2030</h3><p class="mut" style="font-size:15px">E2030 = BAU − ρ × 75.183 − S1 − S3 (Subbab 6.6)</p>
+<label for="rho">Realisasi rencana Pelindo (ρ)<output id="oRho"></output></label><input type="range" id="rho" min="0" max="100" step="1" value="100">
+<label for="units">Unit S1 dielektrifikasi di luar rencana<output id="oUnits"></output></label><input type="range" id="units" min="0" max="79" step="1" value="57">
+<label>S3 PLTS on-grid 6.422 kWp terealisasi</label><div class="seg" id="segS3"><button type="button" data-v="1" aria-pressed="true">Ya</button><button type="button" data-v="0" aria-pressed="false">Tidak</button></div>
+<label>Metode Scope 2</label><div class="seg" id="segM"><button type="button" data-v="loc" aria-pressed="true">Location-based</button><button type="button" data-v="mkt" aria-pressed="false">Market-based (+REC)</button></div>
+<div class="verdict" id="verdict"></div>
+<div class="bars" id="bridge"></div>
+</div>
+</div>
+<div class="two">
+<div class="panel"><h3>Komposisi emisi Scope 1 dan 2 (t CO2e)</h3><div class="bars gw" id="scope"></div><p class="mut" style="font-size:14px;margin-top:8px">Scope 1 naik 48% pada 2025 seiring bertambahnya entitas yang dilaporkan dan kenaikan throughput. Scope 2 = 51% emisi 2025.</p></div>
+<div class="panel"><h3>Posisi 2030 menurut realisasi rencana Pelindo (Tabel 6.14)</h3><div class="scroll"><table class="stack"><thead><tr><th>Realisasi rencana</th><th class="r">Emisi 2030</th><th class="r">Selisih location</th><th class="r">Selisih market</th></tr></thead><tbody id="rhoTab"></tbody></table></div>
+<p class="note" style="font-size:14px">Bila PLTS tidak lolos Gate 3: target market-based tercapai pada realisasi rencana ≥88,3%; target location-based butuh rencana penuh ditambah pengungkit lain 4.249 t. Dari realisasi 2025, sisa jarak setelah S1 dan S3 masih 44.360 t.</p></div>
+</div>
+</div></section>
+
+<style>
+.fleet{display:flex;height:34px;border-radius:10px;overflow:hidden;margin-top:10px;font-weight:700;font-size:14px;color:#fff}.fleet div{display:flex;align-items:center;padding-inline:10px;white-space:nowrap;overflow:hidden}
+.cmp{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:22px}
+.cmp>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.cmp h3{color:var(--blue)}.cmp dl{margin:10px 0 0;display:grid;gap:0}.cmp dl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:7px 0;font-size:15px}.cmp dt{color:var(--mut)}.cmp dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.calc{display:grid;gap:22px;grid-template-columns:minmax(0,340px) minmax(0,1fr);margin-top:22px}@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.out{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.out div{background:var(--alt);border-radius:12px;padding:12px 14px}.out span{display:block;font-size:13px;color:var(--mut);font-weight:600}.out b{display:block;font-size:clamp(22px,2.4vw,28px);font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{margin-top:12px;font-size:15px;padding:12px 14px;border-radius:12px;background:var(--alt)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+</style>
+<section class="band" id="s1"><div class="wrap">
+<h2>S1: elektrifikasi hanya untuk unit yang ekonominya terbukti</h2>
+<p class="lead">RTG dan QCC dimodelkan terpisah dengan efisiensi biaya energi empiris 54,9%. Unit masuk portofolio bila konsumsi atau produksinya melewati ambang kelayakan, dan investasi dibagi dua batch dengan stage gate.</p>
+<div class="two">
+<div class="panel"><h3>Armada alat bongkar muat (data internal, November 2026)</h3>
+<div class="fleet gw" role="img" aria-label="246 unit listrik, 22 dalam proses, 121 berbasis mesin dari 389 unit"><div style="flex:246;background:var(--ocean)">246 listrik</div><div style="flex:22;background:var(--cyan)">22</div><div style="flex:121;background:#8A9BB3">121 mesin</div></div>
+<p class="mut" style="font-size:14px;margin-top:6px">Total 389 unit. Target 302 unit CC dan RTG (2030); milestone 398 alat (2029).</p>
+<h3 style="margin-top:18px">113 unit siap konversi per regional</h3><div class="bars gw" id="reg"></div></div>
+<div class="panel"><h3>Bukti lapangan: efisiensi biaya energi QCC terkonversi</h3><div class="bars gw" id="qcc"></div><p class="mut" style="font-size:14px;margin-top:8px">Rata-rata tertimbang 54,9%; hemat total Rp16,91 M per tahun (Pelindo, rekap efisiensi 2026).</p></div>
+</div>
+<div class="cmp">
+<div><h3>RTG, profil 120.000 L/tahun</h3><dl><div><dt>CAPEX (kurs 2026)</dt><dd>Rp6,89 M</dd></div><div><dt>Hemat per tahun</dt><dd>Rp1,52 M</dd></div><div><dt>NPV · IRR</dt><dd>Rp2,33 M · 17,3%</dd></div><div><dt>Payback</dt><dd>4,6 tahun</dd></div><div><dt>Batas CAPEX (NPV = 0)</dt><dd>Rp9,22 M</dd></div><div><dt>Penurunan emisi</dt><dd>86,2 t/tahun</dd></div></dl></div>
+<div><h3>QCC, rata-rata terkonversi</h3><dl><div><dt>CAPEX (dekat dermaga)</dt><dd>Rp8,00 M</dd></div><div><dt>Hemat per tahun</dt><dd>Rp2,11 M</dd></div><div><dt>NPV · IRR</dt><dd>Rp4,83 M · 22,6%</dd></div><div><dt>Payback</dt><dd>3,9 tahun</dd></div><div><dt>Batas CAPEX (NPV = 0)</dt><dd>Rp12,83 M</dd></div><div><dt>Produksi minimum</dt><dd>2.224 box/bulan</dd></div></dl></div>
+<div><h3>Portofolio rekomendasi</h3><dl><div><dt>Unit High priority</dt><dd>57 (20 RTG 2027 + 37 unit 2028)</dd></div><div><dt>CAPEX</dt><dd>Rp393,0 M</dd></div><div><dt>Hemat per tahun</dt><dd>Rp86,6 M</dd></div><div><dt>NPV dasar</dt><dd>Rp132,6 M</dd></div><div><dt>Penurunan emisi</dt><dd>4.912 t/tahun</dd></div><div><dt>MAC</dt><dd>−Rp4,61 juta/t</dd></div></dl></div>
+</div>
+<div class="calc">
+<div class="panel ctl" id="calcCtl"><h3>Kalkulator kelayakan per unit</h3>
+<label>Jenis alat</label><div class="seg" id="segT"><button type="button" data-v="RTG" aria-pressed="true">RTG</button><button type="button" data-v="QCC" aria-pressed="false">QCC</button></div>
+<label for="vol"><span id="lVol">Konsumsi solar</span><output id="oVol"></output></label><input type="range" id="vol">
+<label for="price">Harga solar B40 industri<output id="oPrice"></output></label><input type="range" id="price" min="15000" max="32000" step="50" value="23050">
+<label for="capex">CAPEX per unit<output id="oCapex"></output></label><input type="range" id="capex" step="0.01">
+<label for="eff">Efisiensi biaya energi<output id="oEff"></output></label><input type="range" id="eff" min="48.9" max="60" step="0.1" value="54.9">
+<label for="kwh">Intensitas listrik<output id="oKwh"></output></label><input type="range" id="kwh" min="2" max="3.6" step="0.01">
+<label for="dr">Discount rate<output id="oDr"></output></label><input type="range" id="dr" min="8" max="12" step="0.5" value="10">
+<div class="seg" style="margin-top:14px"><button type="button" id="reset" aria-pressed="false">Kembali ke asumsi dasar</button></div>
+</div>
+<div class="panel"><div class="out" id="calcOut"></div><div class="note" id="calcNote"></div>
+<h3 style="margin-top:18px">Klasifikasi prioritas per profil unit (Tabel 6.4, Monte Carlo 20.000 iterasi)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Profil unit</th><th class="r">NPV dasar</th><th class="r">Peluang NPV > 0</th><th>Kelas</th></tr></thead><tbody id="prio"></tbody></table></div></div>
+</div>
+<div class="two">
+<div class="panel"><h3>Tornado NPV per RTG (Rp miliar, Grafik 6.3)</h3><p class="mut" style="font-size:14px">Garis tengah = NPV dasar Rp2,33 M. Batang kiri = nilai buruk, kanan = nilai baik.</p><div id="tor" class="tor gw"></div></div>
+<div class="panel"><h3>NPV per RTG: CAPEX × efisiensi (Grafik 6.2)</h3><div class="heat pp" id="grid2"></div>
+<div class="facts"><div><b>100,0%</b><span>peluang NPV positif, 20.000 simulasi</span></div><div><b>Rp3,72 M</b><span>median NPV</span></div><div><b>Rp1,98–5,96 M</b><span>rentang P10–P90</span></div></div></div>
+</div>
+</div></section>
+
+<style>
+.facts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:14px}
+.facts div{border-top:3px solid var(--cyan);padding-top:8px}.facts b{display:block;font-size:24px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}.facts span{font-size:14px;color:var(--mut)}
+ul.chk{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}ul.chk li{padding-left:26px;position:relative;font-size:15px}ul.chk li::before{content:"";position:absolute;left:4px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--cyan)}
+</style>
+<section class="band alt" id="s2"><div class="wrap">
+<h2>S2: REC menutup listrik alat terelektrifikasi, hanya pada metode market-based</h2>
+<p class="lead">Volume REC sama dengan kWh terukur alat terelektrifikasi, dikurangi produksi PLTS yang dialokasikan ke alat yang sama. REC tidak mengubah angka location-based dan tidak menggantikan penurunan fisik.</p>
+<div class="two">
+<div class="panel"><h3>Kebutuhan dan biaya untuk portofolio 57 unit</h3><div class="facts">
+<div><b data-to="16553" data-d="0" data-s=" MWh">16.553 MWh</b><span>volume REC per tahun (290,4 MWh per RTG)</span></div>
+<div><b>Rp0,58–1,52 M</b><span>biaya per tahun (Rp35.000 s.d. US$5 per MWh)</span></div>
+<div><b data-to="13077" data-d="0" data-s=" t">13.077 t</b><span>penurunan market-based per tahun</span></div>
+<div><b>0,67–1,76%</b><span>biaya REC terhadap hemat energi per RTG</span></div></div>
+<p class="mut" style="font-size:14px;margin-top:12px">PLN menjual 6,43 TWh REC pada 2025, sehingga pasokan bukan kendala.</p></div>
+<div class="panel"><h3>Syarat sebelum klaim</h3><ul class="chk"><li>Nomor seri unik; pembangkit, lokasi, dan teknologi jelas</li><li>Vintage sesuai tahun pelaporan; bukti retirement atas nama Pelindo</li><li>Scope 2 diungkap dua metode (location-based dan market-based)</li><li>Additionality rendah diungkap terbuka untuk mencegah tuduhan greenwashing</li><li>Tidak tumpang tindih dengan listrik PLTS (cegah double counting)</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.tor{display:grid;gap:8px;margin-top:12px}.tor .r{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 92px;gap:4px 12px;align-items:center;font-size:14px}.tor .t{position:relative;height:22px;background:var(--alt);border-radius:6px}.tor .t i{position:absolute;top:3px;height:16px;border-radius:4px}.tor .t u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}.tor small{position:absolute;top:2px;font-size:12px;font-weight:700;color:var(--mut)}@media(max-width:600px){.tor .r{grid-template-columns:minmax(0,1fr) 92px}.tor .r>span:first-child{grid-column:1/-1}}.tor b{font-size:13px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.heat{display:grid;grid-template-columns:max-content repeat(3,minmax(0,1fr));gap:4px;margin-top:10px;font-size:14px}
+.heat div{padding:10px 8px;border-radius:8px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.heat .h{background:none;color:var(--mut);font-weight:600;text-align:left}
+</style>
+<section class="band" id="s3"><div class="wrap">
+<h2>S3: PLTS on-grid layak bila tender di bawah Rp10,2 juta per kWp</h2>
+<p class="lead">Konfigurasi dasar adalah PLTS on-grid tanpa baterai di lokasi yang menyerap minimal 90% produksi siang. Surplus tidak dikreditkan PLN (Permen ESDM 2/2024), sehingga kapasitas harus mengikuti beban. Konstruksi hanya dilanjutkan pada lokasi yang lolos Gate 3. Off-grid dengan BESS tidak masuk roadmap investasi dan dinilai kembali hanya bila inventaris genset menemukan beban terisolasi.</p>
+<div class="two">
+<div class="panel"><h3>Kapasitas PLTS (kWp)</h3><div class="bars gw" id="pvcap"></div><p class="mut" style="font-size:14px;margin-top:8px">Tambahan 6.422 kWp × 1.300 kWh/kWp × 90% = 7.514 MWh menggantikan PLN, atau 5.936 t CO2e per tahun.</p></div>
+<div class="panel"><h3>Biaya listrik per kWh</h3><div class="bars gw" id="lcoe"></div><p class="mut" style="font-size:14px;margin-top:8px">Off-grid dengan BESS 3 sampai 5 kali tarif PLN (−Rp9,89 s.d. −Rp14,40 M dibanding PLN); hanya positif bila menggantikan genset (Rp5,54–10,06 M, IRR 15,2–21,9%).</p></div>
+</div>
+<div class="two">
+<div class="panel"><h3>NPV 25 tahun per MWp (Rp miliar)</h3><p class="mut" style="font-size:14px">Baris: CAPEX per kWp. Kolom: self-consumption.</p><div class="heat pp" id="heat"></div><p class="mut" style="font-size:14px;margin-top:8px">Break-even CAPEX: Rp11,32 juta (SC 100%), Rp10,19 juta (90%), Rp8,49 juta (75%).</p></div>
+<div class="panel"><h3>Skema pelaksanaan dan peran EPI (NPV per MWp, Rp miliar)</h3><div class="scroll"><table class="stack"><thead><tr><th>Skema</th><th class="r">Persero</th><th class="r">Grup</th><th class="r">CAPEX Persero</th></tr></thead><tbody id="epi"></tbody></table></div>
+<p class="mut" style="font-size:14px;margin-top:8px">CAPEX Rp12,5 juta/kWp, SC 90%. Skema EPI sebagai investor memberi Persero manfaat tanpa CAPEX, tetapi bernilai bagi grup baru bila CAPEX di bawah Rp8,7 juta/kWp. EPI dimiliki 55% melalui Pelindo Jasa Maritim dan 45% oleh PLN Electricity Services.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="biaya"><div class="wrap">
+<h2>Elektrifikasi terpilih menurunkan emisi sambil menghemat biaya</h2>
+<p class="lead">Biaya bersih per ton CO2e (MAC, Grafik 6.12). Nilai negatif berarti solusi menghemat biaya. Skala panjang batang bersifat logaritmik agar REC dan PLTS tetap terlihat.</p>
+<div class="panel" style="margin-top:20px"><div class="bars gw" id="mac"></div></div>
+</div></section>
+
+<style>
+.gantt{margin-top:12px;display:grid;gap:8px}.gantt .r{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:4px 12px;align-items:center;font-size:15px}
+.gantt .t{position:relative;height:26px;background:var(--alt);border-radius:8px}.gantt .t i{position:absolute;top:4px;height:18px;border-radius:6px}.gantt .t em{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.gantt .ax{position:relative;height:20px;font-size:13px;color:var(--mut)}.gantt .ax b{position:absolute;transform:translateX(-50%);font-weight:600}
+@media(max-width:700px){.gantt .r{grid-template-columns:minmax(0,1fr)}.gantt .sp{display:none}}
+.gates{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:16px;counter-reset:g}
+.gates div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.gates b{display:block;color:var(--blue);font-size:17px}.gates small{display:block;color:var(--mut);margin-top:6px;font-size:14px}
+</style>
+<section class="band" id="roadmap"><div class="wrap">
+<h2>Setiap rupiah investasi menunggu data: lima stage gate 2027–2030</h2>
+<p class="lead">Konversi dibagi dua batch. REC mengikuti unit yang sudah beroperasi dan terukur. PLTS dimulai dengan tender dua jalur pada lokasi yang profil bebannya sudah dipetakan.</p>
+<div class="panel" style="margin-top:20px"><h3>Rencana pelaksanaan (Tabel 7.1)</h3><div class="gantt gw" id="gantt"></div></div>
+<div class="gates" id="gates"></div>
+<div class="two">
+<div class="panel"><h3>Rencana tindak lanjut 90 hari pertama</h3><div class="scroll"><table class="stack"><thead><tr><th>Langkah</th><th>PIC</th><th>Target</th></tr></thead><tbody id="d90"></tbody></table></div></div>
+<div class="panel"><h3>Next phase: sumber Scope 1 di luar RTG dan QCC</h3><div class="scroll"><table class="stack"><thead><tr><th>Sumber</th><th>Kajian yang dibutuhkan</th><th>Waktu</th></tr></thead><tbody id="next"></tbody></table></div></div>
+</div>
+</div></section>
+
+<style>
+.risk{display:grid;grid-template-columns:max-content repeat(5,minmax(0,1fr));gap:4px;margin-top:12px;font-size:13px}
+.risk div{min-height:52px;border-radius:8px;padding:4px;display:flex;flex-wrap:wrap;gap:3px;align-content:center;justify-content:center}
+.risk .h{min-height:auto;color:var(--mut);font-weight:600;justify-content:flex-start;align-content:center}
+.risk span{background:var(--card);color:var(--ink);border-radius:6px;padding:1px 6px;font-weight:700}
+.regs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:16px}
+.regs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}.regs b{color:var(--blue);display:block}.regs small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+</style>
+<section class="band alt" id="risiko"><div class="wrap">
+<h2>Risiko terbesar: efisiensi nyata dan intensitas listrik per alat</h2>
+<div class="two">
+<div class="panel"><h3>Peta risiko pelaksanaan (L × I)</h3><div class="risk pp" id="heatR"></div><p class="mut" style="font-size:14px;margin-top:8px">Baris: likelihood 1–5 (atas = tinggi). Kolom: impact 1–5.</p></div>
+<div class="panel"><h3>Register risiko dan mitigasi</h3><div class="scroll"><table class="stack"><thead><tr><th>Risiko</th><th class="r">Skor</th><th>Mitigasi</th></tr></thead><tbody id="rtab"></tbody></table></div></div>
+</div>
+<h3 style="margin-top:26px">Regulasi yang membentuk desain solusi</h3>
+<div class="regs" id="regs"></div>
+</div></section>
+
+<style>
+.g0{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:20px}
+.g0 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.g0 b{display:block;color:var(--blue);font-size:17px}.g0 p{font-size:15px;margin-top:6px}.g0 small{display:block;margin-top:8px;font-size:14px;color:var(--mut)}
+footer{background:var(--alt);color:var(--mut);border-top:1px solid var(--line);padding:28px max(4vw,16px) 40px;font-size:14px}footer p{max-width:110ch;margin-top:8px}footer b{color:var(--blue)}
+</style>
+<section class="band" id="gate0"><div class="wrap">
+<h2>Gate 0 menentukan apakah angka di dashboard ini bertahan</h2>
+<p class="lead">Beberapa kesimpulan sangat peka terhadap data yang baru tersedia pada triwulan I 2027. Data berikut perlu dipastikan sebelum keputusan investasi batch pertama.</p>
+<div class="g0" id="g0"></div>
+</div></section>
+
+<footer><div class="wrap">
+<p><b>Sumber utama.</b> Kajian Strategis ALP Kelompok 38 (revisi 16 Desember 2026); Laporan Keberlanjutan 2025 Pelindo (emisi hlm. 178, energi hlm. 174); Laporan Tahunan 2025; data internal Pelindo per November 2026; rekap efisiensi elektrifikasi QCC 2026; harga BBM industri Pertamina Patra Niaga (Maret dan April 2026); tarif PLN 2026; BNEF 2025; EPRI 2010.</p>
+<p><b>Metode.</b> Faktor emisi mengikuti metode Pelindo: 2,63 kg CO2e/L B40 dan 0,79 kg CO2e/kWh. NPV sebelum pajak, r 10%, 10 tahun (S1) dan 25 tahun (PLTS). Hemat S1 = L × P − L × P<sub>dasar</sub> × (1 − efisiensi), dengan henti operasi satu bulan. Profil QCC pada kalkulator memakai ±3,9 L solar per box, diturunkan dari Tabel 6.4.</p>
+<p>Prototipe kerja kelompok ALP; angka realisasi solusi belum terhubung ke sistem data Pelindo.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=(x,d=0)=>(x<0?'−':'')+Math.abs(x).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#0B6BC7';
+const col=v=>{const s=document.createElement('span');s.style.color='var('+v+')';document.body.appendChild(s);const c=getComputedStyle(s).color;s.remove();return c};
+const bar=(rows,max)=>rows.map(r=>`<div class="r"><span>${r[0]}</span><span class="n" style="font-weight:700">${r[2]}</span><div class="t"><i style="left:0;width:${Math.max(1,r[1]/max*100)}%;background:${r[3]||'var(--ocean)'}"></i></div></div>`).join('');
+
+/* --- jalur dan simulator --- */
+const yrs=[2023,2024,2025,2026,2027,2028,2029,2030];
+const act=[380301,330226,355646,null,null,null,null,null];
+const plan=[null,null,315041,316685,316685,320692,316852,309599];
+const bau=[null,null,343435,350006,350006,367393,376087,384782];
+const tgt=[380301,null,315650,319453,null,null,null,300438];
+const T30=300438,RED=75183,PU=4912/57,S3T=5936,RECU=13077/57;
+let sim={rho:100,units:57,s3:1,m:'loc'};
+function pos(){const loc=384782-sim.rho/100*RED-sim.units*PU-(sim.s3?S3T:0);const mkt=loc-sim.units*RECU;return{loc,mkt,v:sim.m=='mkt'?mkt:loc}}
+function rhoNeed(m){const s1=sim.units*PU,s3=sim.s3?S3T:0,rec=m=='mkt'?sim.units*RECU:0;return(384782-s1-s3-rec-T30)/RED*100}
+let chart;
+let simBuilt=false,lastV=null;
+function drawPath(first){const p=pos(),reco=[null,null,null,316685,null,null,null,Math.round(p.v)];
+const ds=[{label:'Realisasi',data:act,borderColor:col('--blue'),backgroundColor:col('--blue'),borderWidth:3,pointRadius:4},
+{label:'Rencana Pelindo',data:plan,borderColor:col('--cyan'),borderDash:[7,5],borderWidth:2.5,pointRadius:2},
+{label:'BAU',data:bau,borderColor:col('--mut'),borderDash:[2,5],borderWidth:2,pointRadius:0},
+{label:'Dengan rekomendasi',data:reco,borderColor:col('--ocean'),backgroundColor:col('--ocean'),borderWidth:3,spanGaps:true,pointRadius:[0,0,0,0,0,0,0,7]},
+{label:'Target',data:tgt,showLine:false,pointStyle:'rectRot',pointRadius:8,borderColor:col('--coral'),backgroundColor:col('--coral')}];
+if(!window.Chart){$("cBox").innerHTML='<p class="mut">Grafik tidak dapat dimuat.</p>';return}
+const tick=col('--mut'),grid=col('--line');
+if(chart){chart.data.datasets.forEach((d,i)=>{d.data=ds[i].data});chart.update();return}
+chart=new Chart($('cPath'),{type:'line',data:{labels:yrs,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:{duration:600,easing:'easeOutCubic',delay:c=>c.type=='data'&&c.mode=='default'&&!c.chart.$done?c.dataIndex*140+c.datasetIndex*220:0,onComplete:c=>{c.chart.$done=true}},interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y==null?null:`${c.dataset.label}: ${f(c.parsed.y)} t`}}},scales:{x:{grid:{display:false},ticks:{color:tick}},y:{min:280000,max:400000,grid:{color:grid},ticks:{color:tick,callback:v=>f(v/1000)+' rb'}}}}})}
+function tween(el,from,to,fmt){if(matchMedia('(prefers-reduced-motion: reduce)').matches||from==null){el.textContent=fmt(to);return}const t0=performance.now(),d=500;const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+function updSim(){const p=pos(),gap=p.v-T30,ok=gap<=0;$('oRho').textContent=sim.rho+'%';$('oUnits').textContent=sim.units+' unit';
+const need=rhoNeed(sim.m);
+if(!simBuilt){$('verdict').innerHTML='<span class="mut" style="font-size:14px;font-weight:600" id="vLab"></span><b class="n" id="vNum"></b><span id="vTxt"></span>';
+$('bridge').innerHTML='<h3 style="margin-top:14px">Komponen (t CO2e per tahun)</h3>'+[0,1,2,3,4].map(i=>`<div class="r" id="br${i}"><span id="bl${i}"></span><span class="n" style="font-weight:700" id="bv${i}"></span><div class="t"><i id="bi${i}" style="width:0"></i></div></div>`).join('');simBuilt=true}
+$('verdict').style.setProperty('--c',ok?'var(--ok)':'var(--coral)');
+$('vLab').textContent=`Emisi 2030 (${sim.m=='mkt'?'market-based':'location-based'})`;
+tween($('vNum'),lastV,p.v,x=>f(Math.round(x))+' t');lastV=p.v;
+$('vTxt').innerHTML=`${ok?'Di bawah':'Di atas'} target sebesar <b style="display:inline;font-size:inherit" class="n">${f(Math.abs(Math.round(gap)))} t</b>. ${need>100?'Target tidak tercapai walau rencana Pelindo terlaksana 100%.':need<=0?'Target tercapai pada realisasi rencana berapa pun.':`Target tercapai bila rencana terlaksana minimal ${f(need,1)}%.`}${sim.s3?' S3 bersyarat lolos Gate 3.':''}`;
+const items=[['BAU 2030',384782,'var(--mut)'],['Rencana Pelindo (ρ '+sim.rho+'%)',sim.rho/100*RED,'var(--cyan)'],['S1 '+sim.units+' unit',sim.units*PU,'var(--ocean)'],['S3 PLTS on-grid',sim.s3?S3T:0,'var(--ocean)'],['S2 REC (market-based)',sim.units*RECU,'var(--sun)']];
+items.forEach((r,i)=>{$('br'+i).hidden=i==4&&sim.m!='mkt';$('bl'+i).textContent=r[0];$('bv'+i).textContent=(i?'−':'')+f(Math.round(r[1]));const el=$('bi'+i);el.style.background=r[2];el.style.width=Math.max(.5,r[1]/(i?RED:384782)*100)+'%'});
+drawPath()}
+$('rho').addEventListener('input',e=>{sim.rho=+e.target.value;updSim()});$('units').addEventListener('input',e=>{sim.units=+e.target.value;updSim()});
+const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x==b)));fn(b.dataset.v)});
+seg('segS3',v=>{sim.s3=+v;updSim()});seg('segM',v=>{sim.m=v;updSim()});
+
+/* --- S1 statis --- */
+$('reg').innerHTML=bar([['Regional 4',57,'57 unit'],['Regional 3',26,'26 unit'],['Regional 1',21,'21 unit'],['Regional 2',9,'9 unit']],57);
+$('qcc').innerHTML=bar([['Pantoloan (1 unit)',58.9,'58,9%'],['KKT (3 unit)',56.6,'56,6%'],['Jayapura (2 unit)',53.3,'53,3%'],['Sorong (2 unit)',48.9,'48,9%']],60);
+const pr=[['RTG 80.000 L/th','−Rp0,75 M','55,0%','Low'],['RTG 90.000 L/th','Rp0,02 M','81,1%','Medium'],['RTG 100.000 L/th','Rp0,79 M','94,7%','High'],['RTG 120.000 L/th','Rp2,33 M','100,0%','High'],['RTG 146.000 L/th','Rp4,32 M','100,0%','High'],['QCC 1.800 box/bln','−Rp1,53 M / −Rp3,93 M','17,9%','Not recommended'],['QCC 2.200 box/bln','−Rp0,09 M / −Rp2,49 M','65,5%','Low'],['QCC 2.700 box/bln','Rp1,71 M / −Rp0,69 M','98,4%','High'],['QCC 3.500 box/bln','Rp4,59 M / Rp2,19 M','100,0%','High']];
+const kc={High:'var(--ok)',Medium:'var(--ocean)',Low:'var(--coral)','Not recommended':'var(--coral)'};
+$('prio').innerHTML=pr.map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td><span class="pill" style="color:${kc[r[3]]}">${r[3]}</span></td></tr>`).join('');
+
+/* --- kalkulator S1 --- */
+const PB=23050,LPB=3.9;
+const DEF={RTG:{vol:120000,vmin:80000,vmax:146000,vstep:1000,capex:6.89,cmin:5.56,cmax:8.96,k:2.42},QCC:{vol:3567,vmin:1800,vmax:5600,vstep:50,capex:8,cmin:8,cmax:10.4,k:3.07}};
+let c={type:'RTG',vol:120000,price:23050,capex:6.89,eff:54.9,k:2.42,dr:10};
+const ann=(r,n)=>(1-Math.pow(1+r,-n))/r;
+function irr(cf){const at=x=>cf.reduce((a,v,t)=>a+v/Math.pow(1+x,t),0);let lo=-.9,hi=3;if(!(at(lo)>0&&at(hi)<0))return null;for(let i=0;i<70;i++){const m=(lo+hi)/2;at(m)>0?lo=m:hi=m}return lo}
+function setCtl(){const d=DEF[c.type],v=$('vol'),cp=$('capex');v.min=d.vmin;v.max=d.vmax;v.step=d.vstep;v.value=c.vol;cp.min=d.cmin;cp.max=d.cmax;cp.value=c.capex;$('price').value=c.price;$('eff').value=c.eff;$('kwh').value=c.k;$('dr').value=c.dr;$('lVol').textContent=c.type=='RTG'?'Konsumsi solar':'Produksi QCC'}
+function calc(){const L=c.type=='RTG'?c.vol:c.vol*12*LPB,r=c.dr/100,I=c.capex*1e9,elec=L*PB*(1-c.eff/100),S=L*c.price-elec,pvf=ann(r,10)-(1/12)/(1+r),npv=S*pvf-I,ir=irr([-I,S*11/12,...Array(9).fill(S)]),pb=S>0?I/S+1/12:Infinity,be=I/(pvf*L)+PB*(1-c.eff/100),dE=L*(2.63-.79*c.k)/1000,beCap=S*pvf/1e9,minL=I/(pvf*(c.price-PB*(1-c.eff/100)));
+$('oVol').textContent=c.type=='RTG'?f(c.vol)+' L/th':f(c.vol)+' box/bln';$('oPrice').textContent='Rp'+f(c.price)+'/L';$('oCapex').textContent='Rp'+f(c.capex,2)+' M';$('oEff').textContent=f(c.eff,1)+'%';$('oKwh').textContent=f(c.k,2)+' kWh/L';$('oDr').textContent=f(c.dr,1)+'%';
+const o=(l,v,cls)=>`<div><span>${l}</span><b class="${cls||''}">${v}</b></div>`;
+$('calcOut').innerHTML=o('NPV per unit','Rp'+f(npv/1e9,2)+' M',npv<0?'neg':'')+o('IRR',ir==null?'–':f(ir*100,1)+'%')+o('Payback',isFinite(pb)?f(pb,1)+' th':'–')+o('Hemat per tahun','Rp'+f(S/1e9,2)+' M',S<0?'neg':'')+o('Penurunan emisi',f(dE,1)+' t/th',dE<0?'neg':'')+o('Harga solar impas','Rp'+f(be)+'/L');
+const minTxt=c.type=='RTG'?f(minL)+' L/th':f(minL/12/LPB)+' box/bln';
+$('calcNote').innerHTML=`${npv>=0?'<b class="pos">Layak</b>':'<b class="neg">Tidak layak</b>'} pada asumsi ini. Batas CAPEX <b class="n">Rp${f(beCap,2)} M</b>; volume minimum <b class="n">${minTxt}</b> pada harga Rp${f(c.price)}/L. ${dE<0?'<b class="neg">Pada intensitas ini elektrifikasi menaikkan emisi</b> (di atas batas 3,33 kWh/L).':''} Harga dasar referensi solar industri akhir 2026 sekitar Rp21.000/L: uji dengan menggeser harga.`}
+function resetC(t){const d=DEF[t];c={type:t,vol:d.vol,price:23050,capex:d.capex,eff:54.9,k:d.k,dr:10};setCtl();calc()}
+['vol','price','capex','eff','dr'].forEach(k=>$(k).addEventListener('input',e=>{c[k]=+e.target.value;calc()}));$('kwh').addEventListener('input',e=>{c.k=+e.target.value;calc()});
+seg('segT',v=>resetC(v));$('reset').addEventListener('click',()=>{resetC(c.type)});
+
+/* --- S3 --- */
+$('pvcap').innerHTML=bar([['Terpasang',1268,'1.268','var(--cyan)'],['Rencana Pelindo 2030',5200,'5.200','var(--ocean)'],['Potensi atap (rencana + tambahan 6.422)',11622,'11.622','var(--blue)']],11622);
+$('lcoe').innerHTML=bar([['Tarif PLN I-3',1114.74,'Rp1.115','var(--cyan)'],['PLTS on-grid (CAPEX Rp12,5 jt/kWp)',1231,'Rp1.231','var(--ocean)'],['PLTS off-grid + BESS',4900,'Rp4.900','var(--coral)'],['Genset solar B40',7135,'Rp7.135','var(--mut)']],7135);
+const hv=[['Rp10,0 jt',[1.48,.21,-1.69]],['Rp12,5 jt',[-1.32,-2.59,-4.49]],['Rp15,0 jt',[-4.12,-5.39,-7.29]]];
+const hc=v=>v>=0?`color-mix(in srgb,var(--ok) ${30+Math.min(60,v*30)}%,var(--card))`:`color-mix(in srgb,var(--coral) ${20+Math.min(70,-v*9)}%,var(--card))`;
+$('heat').innerHTML='<div class="h"></div><div class="h">SC 100%</div><div class="h">SC 90%</div><div class="h">SC 75%</div>'+hv.map(r=>`<div class="h">${r[0]}</div>`+r[1].map(v=>`<div style="background:${hc(v)}">${f(v,2)}</div>`).join('')).join('');
+$('epi').innerHTML=[['A Pelindo membangun sendiri (EPC terbuka)',-2.59,-2.59,'Rp12,5 M'],['B Pelindo membangun, EPI sebagai EPC dan O&M',-3.84,-2.59,'Rp13,8 M'],['C EPI investor (sewa, atau PPA bila izin sah)',1.71,-2.59,'Rp0'],['D Pihak ketiga dengan diskon tarif 15%',1.71,1.71,'Rp0']].map(r=>`<tr><td>${r[0]}</td><td class="r ${r[1]<0?'neg':'pos'}">${f(r[1],2)}</td><td class="r ${r[2]<0?'neg':'pos'}">${f(r[2],2)}</td><td class="r">${r[3]}</td></tr>`).join('');
+
+/* --- MAC --- */
+const mac=[['S1 QCC rata-rata',-22880,'−Rp22,88 juta/t'],['S1 RTG 120.000 L (dasar)',-4390,'−Rp4,39 juta/t'],['S2 REC Rp35.000/MWh (market-based)',44,'Rp44 ribu/t'],['S2 REC US$5/MWh (market-based)',120,'Rp0,12 juta/t'],['S3 PLTS on-grid, CAPEX Rp10 jt/kWp',25,'Rp25 ribu/t'],['S3 PLTS on-grid, CAPEX Rp12,5 jt/kWp',310,'Rp0,31 juta/t']];
+const lg=x=>Math.log10(1+Math.abs(x));
+$('mac').innerHTML=mac.map(r=>{const v=r[1];return`<div class="r"><span>${r[0]}</span><span class="n" style="font-weight:700;color:${v<0?'var(--ok)':'var(--coral)'}">${r[2]}</span><div class="t"><i style="width:${lg(v)/lg(23000)*100}%;background:${v<0?'var(--ok)':'var(--coral)'}"></i></div></div>`}).join('');
+
+/* --- scope, rho table, tornado, grid --- */
+const sc=[['2023',181039,199262],['2024',116986,213240],['2025',173709,181937]];
+$('scope').innerHTML=sc.map(r=>`<div class="r"><span>${r[0]} · Scope 1 ${f(r[1])} · Scope 2 ${f(r[2])}</span><span class="n" style="font-weight:700">${f(r[1]+r[2])} t</span><div class="t"><i style="left:0;width:${r[1]/380301*100}%;background:var(--blue);border-radius:99px 0 0 99px"></i><i style="left:${r[1]/380301*100}%;width:${r[2]/380301*100}%;background:var(--cyan);border-radius:0 99px 99px 0"></i></div></div>`).join('')+'<div class="leg"><span><i style="background:var(--blue)"></i>Scope 1 (bahan bakar)</span><span><i style="background:var(--cyan)"></i>Scope 2 (listrik)</span></div>';
+$('rhoTab').innerHTML=[['100%',298751,-1687,-14764],['75%',317546,17108,4032],['50%',336342,35904,22827]].map(r=>`<tr><td><b>${r[0]}</b></td><td class="r">${f(r[1])} t</td><td class="r ${r[2]>0?'neg':'pos'}">${r[2]>0?'+':''}${f(r[2])} t</td><td class="r ${r[3]>0?'neg':'pos'}">${r[3]>0?'+':''}${f(r[3])} t</td></tr>`).join('');
+const TO=[['Harga solar Rp23.050 / 30.550',2.33,7.79],['Liter solar 90.000 / 146.000',0.02,4.32],['CAPEX Rp8,96 M / 5,56 M',0.26,3.67],['Efisiensi 48,9% / 60%',1.32,3.18],['Discount rate 12% / 8%',1.58,3.18],['O&M tambahan 1% CAPEX / 0',1.90,2.33],['Henti operasi 3 bulan / 0',2.10,2.44]];
+const tx=v=>v/8*100;
+$('tor').innerHTML=TO.map(r=>`<div class="r"><span>${r[0]}</span><div class="t"><i style="left:${tx(r[1])}%;width:${tx(2.33)-tx(r[1])}%;background:var(--coral)"></i><i style="left:${tx(2.33)}%;width:${tx(r[2])-tx(2.33)}%;background:var(--ocean)"></i><u style="left:${tx(2.33)}%"></u></div><b>${f(r[1],2)}–${f(r[2],2)}</b></div>`).join('');
+const g2=[['Rp5,56 M',[2.66,3.67,4.52]],['Rp6,89 M',[1.32,2.33,3.18]],['Rp8,96 M',[-0.75,0.26,1.11]]];
+$('grid2').innerHTML='<div class="h">CAPEX</div><div class="h">Efisiensi 48,9%</div><div class="h">54,9%</div><div class="h">60,0%</div>'+g2.map(r=>`<div class="h">${r[0]}</div>`+r[1].map(v=>`<div style="background:${hc(v)}">${f(v,2)}</div>`).join('')).join('');
+
+/* --- roadmap --- */
+const G=[['Gate 0: validasi data aset, kWh meter, dan tagihan',2027,2027.25,'var(--blue)'],['S1 batch 1: 20 RTG High priority (Rp138 M)',2027.25,2028.25,'var(--ocean)'],['S1 batch 2: 37 unit lolos gate (Rp255 M)',2028,2029,'var(--ocean)'],['S2 REC sebesar kWh terukur',2027.75,2031,'var(--cyan)'],['S3 tender PLTS dua jalur, EPI diundang',2027.25,2027.75,'var(--sun)'],['S3 konstruksi bertahap 6.422 kWp, bersyarat lolos Gate 3 (≤ Rp65 M swakelola atau Rp0 sewa)',2027.75,2031,'var(--sun)'],['MRV: kWh meter per alat dan pelaporan PSPK',2027,2029,'var(--blue)'],['Next phase: truk internal, kapal tunda/pandu, inventaris genset',2028,2030,'var(--mut)']];
+const X=t=>(t-2027)/4*100;
+$('gantt').innerHTML=`<div class="r"><span class="sp"></span><div class="ax">${[2027,2028,2029,2030].map(y=>`<b style="left:${X(y+.5)}%">${y}</b>`).join('')}</div></div>`+G.map(g=>`<div class="r"><span>${g[0]}</span><div class="t">${[2028,2029,2030].map(y=>`<em style="left:${X(y)}%"></em>`).join('')}<i style="left:${X(g[1])}%;width:${X(g[2])-X(g[1])}%;background:${g[3]}"></i></div></div>`).join('');
+$('gates').innerHTML=[['Gate 0 · Data','Register aset lengkap; liter per unit; kWh meter terpasang; log BBM, tagihan, dan meter','Direktur terkait · TW I 2027'],['Gate 1 · FID batch 1','RTG ≥100.000 L/th; CAPEX ≤ Rp9,22 M termasuk infrastruktur; daya PLN tersedia','Direksi'],['Gate 2 · FID batch 2','Efisiensi batch 1 ≥48,9% dan kWh/L terukur selama 6 bulan','Direksi'],['Gate 3 · PLTS','SC ≥90%; CAPEX ≤ Rp10,2 jt/kWp atau diskon sewa ≥15%; kuota PLN; opini hukum. Bila tidak lolos, kapasitas ditahan','Direksi dan komite investasi'],['Gate 4 · Klaim emisi','Meter per alat; REC ter-retire; metode Scope 2 diungkap','Corporate Sustainability']].map(g=>`<div><b>${g[0]}</b>${g[1]}<small>Pemutus: ${g[2]}</small></div>`).join('');
+$('d90').innerHTML=[['Register aset 113 unit dan 22 unit dalam proses','Dept Peralatan; Corporate Sustainability','Jan 2027'],['Penetapan harga kontrak B40 dan hurdle rate','Keuangan','Jan 2027'],['kWh meter pada QCC terkonversi (KKT, Sorong, Jayapura, Pantoloan)','Terminal terkait','Feb 2027'],['BOQ dan quotation RTG (CAPEX rendah/dasar/tinggi)','Pengadaan; SPTP','Mar 2027'],['Pemetaan profil beban siang lokasi PLTS','Terminal; EPI','Mar 2027'],['Opini hukum skema sewa atau PPA','Hukum; EPI','Mar 2027']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('next').innerHTML=[['Truk internal / head truck','Inventaris armada, liter, rute, kesiapan pengisian daya','2028'],['Kapal tunda dan kapal pandu','Konsumsi per kapal, umur armada, opsi bahan bakar atau hybrid','2028–2029'],['Genset dan kendaraan lain','Inventaris dan liter; evaluasi PLTS off-grid + BESS untuk beban terisolasi bergenset','2028'],['Onshore Power Supply','Utilisasi dan tarif (Scope 3)','Berjalan'],['MRV grup','ISO 14064-1 dan kWh meter ke seluruh grup','2027']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+/* --- risiko --- */
+const R=[['P1','Efisiensi nyata RTG di bawah 48,9%',3,4,'Batch bertahap; meter wajib; kontrak kinerja vendor'],['P3','kWh/L lebih tinggi dari asumsi',3,4,'Meter per alat; pasangkan S2/S3; klaim setelah terukur'],['P6','Klaim REC dipersoalkan (greenwashing)',2,4,'Ungkap dua metode; bukti retirement'],['P2','CAPEX penawaran melampaui batas',3,3,'Tender terbuka; batas CAPEX di dokumen tender'],['P5','Skema PPA/sewa dinilai tidak sesuai izin',3,3,'Opini hukum; struktur sewa; atribut lingkungan di kontrak'],['P7','Harga solar turun, hemat berkurang',3,3,'Tinjau ulang bila harga kontrak < Rp19.855/L'],['P4','Kuota PLTS atap PLN tidak tersedia',2,3,'Ajukan kuota sejak tender; prioritaskan lokasi berkuota']];
+let h='';for(let L=5;L>=1;L--){h+=`<div class="h">L${L}</div>`;for(let I=1;I<=5;I++){const s=L*I,bg=s>=15?'color-mix(in srgb,var(--coral) 55%,var(--card))':s>=8?'color-mix(in srgb,var(--sun) 45%,var(--card))':'color-mix(in srgb,var(--cyan) 22%,var(--card))';h+=`<div style="background:${bg}">${R.filter(r=>r[2]==L&&r[3]==I).map(r=>`<span>${r[0]}</span>`).join('')}</div>`}}
+h+='<div class="h"></div>'+[1,2,3,4,5].map(i=>`<div class="h" style="justify-content:center">I${i}</div>`).join('');$('heatR').innerHTML=h;
+$('rtab').innerHTML=R.map(r=>{const s=r[2]*r[3];return`<tr><td><b>${r[0]}</b> ${r[1]}</td><td class="r"><span class="pill" style="color:${s>=12?'var(--coral)':'var(--ocean)'}">${s}</span></td><td>${r[4]}</td></tr>`}).join('');
+$('regs').innerHTML=[['Perpres 110/2025','Inventarisasi GRK, baseline, target, rencana aksi','Klaim penurunan harus dari inventarisasi resmi'],['Permen LH/BPLH 7/2026','Laporan tahunan, IPCC Tier 1–3 dengan QA/QC, MRV','Perlu kWh meter per alat dan data liter per BBM'],['PSPK 1 dan 2 (1 Jan 2027)','Pengungkapan metrik dan target iklim setara IFRS S1/S2','Metode Scope 2 konsisten antarperiode'],['Permen ESDM 2/2024','PLTS atap berbasis kuota; surplus tidak dikreditkan','Kapasitas PLTS mengikuti beban siang'],['Permen ESDM 11/2021; IUPTLU','Penjualan listrik perlu izin dan wilayah usaha','PPA oleh EPI atau pihak ketiga diuji legalitasnya'],['PP 4/2023 (PBJT)','PBJT listrik maks. 10%; sumber lain industri 3%; sendiri 1,5%','Komponen pajak dalam tagihan alat listrik']].map(r=>`<div><b>${r[0]}</b>${r[1]}<small>${r[2]}</small></div>`).join('');
+
+/* --- Gate 0 --- */
+$('g0').innerHTML=[['Harga kontrak B40 Pelindo','Model memakai Rp23.050/L. Batas impas RTG 120.000 L adalah Rp19.855/L, sedangkan harga referensi akhir 2026 sekitar Rp21.000/L. Pada harga itu, volume minimum RTG naik menjadi ±107.000 L.','Keuangan · Januari 2027'],['Tagihan listrik alat terkonversi','Efisiensi 54,9% menyiratkan biaya listrik ±Rp3.400–4.300 per kWh, sekitar 3–4 kali tarif I-3. Rincian kWh, biaya beban, dan daya tersambung menentukan angka hemat dan angka emisi.','Terminal KKT, Sorong, Jayapura, Pantoloan'],['Konsumsi solar per unit','Kelas High priority ditentukan oleh liter per RTG dan box per QCC. Portofolio 57 unit masih berbasis profil rata-rata 120.000 L.','Dept Peralatan · Januari 2027'],['Cakupan jalur rencana','Rencana dan BAU berasal dari empat pelabuhan utama, sedangkan target dan realisasi mencakup grup. Cakupan perlu diselaraskan sebelum ρ dipakai.','Corporate Sustainability'],['Target armada resmi','Dokumen memuat 302 unit CC dan RTG (2030) dan 398 alat (2029). Angka resmi menentukan apakah 57 unit benar-benar tambahan.','Dept Peralatan; Strategi'],['Kuota PLN dan CAPEX PLTS','S3 dihitung dalam jalur 2030, tetapi layak hanya bila tender di bawah Rp10,2 juta/kWp dan kuota tersedia.','Direktorat energi; EPI']].map(r=>`<div><b>${r[0]}</b><p>${r[1]}</p><small>${r[2]}</small></div>`).join('');
+
+resetC('RTG');updSim();
+const root=document.documentElement,sun='M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',moon='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z';
+function setMode(m,save){if(m=='dark')root.dataset.mode='dark';else delete root.dataset.mode;const dk=m=='dark';$('mode').setAttribute('aria-pressed',String(dk));$('mTxt').textContent=dk?'Mode terang':'Mode gelap';$('mIco').setAttribute('d',dk?sun:moon);if(save){try{localStorage.setItem('pelindo-mode',m)}catch(e){}}if(chart){chart.destroy();chart=null}drawPath()}
+let saved='light';try{saved=localStorage.getItem('pelindo-mode')||'light'}catch(e){}
+setMode(saved,false);
+$('mode').addEventListener('click',()=>setMode(root.dataset.mode=='dark'?'light':'dark',true));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const count=el=>{const to=+el.dataset.to,dg=+el.dataset.d,p=el.dataset.p||'',s=el.dataset.s||'',t0=performance.now(),dur=1400;const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=p+f(to*e,dg)+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+if(!RM&&'IntersectionObserver' in window){
+document.querySelectorAll('.band h2,.band .lead,.panel,.cmp>div,.gates>div,.regs>div,.g0>div,.facts>div').forEach((el,i)=>{if(!el.closest('.hero')){el.classList.add('rv');el.style.transitionDelay=((i%4)*90)+'ms'}});
+document.querySelectorAll('.pp').forEach(g=>[...g.children].forEach((c,i)=>c.style.animationDelay=(i*35)+'ms'));
+document.querySelectorAll('.gw').forEach(g=>g.querySelectorAll('i,div').forEach((c,i)=>c.style.transitionDelay=(i*90)+'ms'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');t.querySelectorAll&&t.querySelectorAll('[data-to]').forEach(count);if(t.id=='cBox'&&chart&&!chart.$replayed){chart.$replayed=true;chart.$done=false;chart.reset();chart.update()}io.unobserve(t)}}),{threshold:.15});
+document.querySelectorAll('.rv,.gw,.pp,#cBox,.kpis').forEach(el=>io.observe(el));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('nav.links a').forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')=='#'+e.target.id)))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('header[id],section[id]').forEach(s=>spy.observe(s));
+addEventListener('scroll',()=>{const d=document.documentElement;$('prog').style.transform=`scaleX(${d.scrollTop/(d.scrollHeight-d.clientHeight)})`},{passive:true});
+}
+if(false){document.querySelectorAll('[data-to]').forEach(el=>{const to=+el.dataset.to,dg=+el.dataset.d,p=el.dataset.p||'',s=el.dataset.s||'',t0=performance.now(),dur=1300;const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=p+f(to*e,dg)+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+const rt=new ResizeObserver(()=>chart&&chart.resize());rt.observe($("cBox"));
+new MutationObserver(()=>{if(chart){chart.destroy();chart=null;drawPath()}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
